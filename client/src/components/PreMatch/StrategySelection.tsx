@@ -3,8 +3,8 @@ import { STRATEGIES } from '../../data/gameData';
 import { useGameStore } from '../../store/gameStore';
 
 export const StrategySelection: React.FC = () => {
-    const { selectStrategy, gameState, socket } = useGameStore();
-    const myPlayer = gameState?.players.find(p => p.id === socket?.id);
+    const { selectStrategy, gameState, playerId } = useGameStore();
+    const myPlayer = gameState?.players.find(p => p.id === playerId);
 
     return (
         <div className="fixed inset-0 bg-gray-900 flex flex-col items-center justify-center z-50 p-8">
