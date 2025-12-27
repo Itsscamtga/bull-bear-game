@@ -3,8 +3,8 @@ import { AVATARS } from '../../data/gameData';
 import { useGameStore } from '../../store/gameStore';
 
 export const AvatarSelection: React.FC = () => {
-    const { selectAvatar, gameState, socket } = useGameStore();
-    const myPlayer = gameState?.players.find(p => p.id === socket?.id);
+    const { selectAvatar, gameState, playerId } = useGameStore();
+    const myPlayer = gameState?.players.find(p => p.id === playerId);
 
     return (
         <div className="fixed inset-0 bg-gray-900 flex flex-col items-center justify-center z-50 p-8">
